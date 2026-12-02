@@ -1544,9 +1544,11 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches){
 
 /* ==========================================================
    NEWS — year + month filtering
+   Exposed as window.initNewsFilters so news-cms.js can rebuild
+   the filters after it loads the news from the Google Sheet.
 ========================================================== */
 
-(() => {
+window.initNewsFilters = function initNewsFilters() {
     const grid = document.getElementById("newsGrid");
     if (!grid) return;
 
@@ -1564,7 +1566,17 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches){
         return { el, year: y, month: m };
     }).filter(it => it.year && it.month);
 
-    if (!items.length) return;
+    /* reset the year list (safe to run more than once) */
+    const allYears = document.createElement("option");
+    allYears.value = "all";
+    allYears.textContent = "All years";
+    yearSel.replaceChildren(allYears);
+
+    if (!items.length) {
+        countEl.textContent = "";
+        emptyEl.hidden = false;
+        return;
+    }
 
     /* newest first, regardless of markup order */
     items.sort((a, b) =>
@@ -1633,19 +1645,23 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches){
         window.ScrollTrigger?.refresh();
     };
 
-    yearSel.addEventListener("change", () => { buildMonths(); apply(); });
-    monthSel.addEventListener("change", apply);
+    /* onchange / onclick (not addEventListener) so re-running never doubles up */
+    yearSel.onchange  = () => { buildMonths(); apply(); };
+    monthSel.onchange = apply;
 
-    reset.addEventListener("click", () => {
+    reset.onclick = () => {
         yearSel.value = "all";
         buildMonths();
         monthSel.value = "all";
         apply();
-    });
+    };
 
+    yearSel.value = "all";
     buildMonths();
     apply();
-})();
+};
+
+window.initNewsFilters();
 
 /* ==========================================================
    GALLERY — space filter + lightbox
