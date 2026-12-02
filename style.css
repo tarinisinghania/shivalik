@@ -11174,3 +11174,49 @@ section.man-contact {
   bottom: 0;
   height: auto;
 }
+/* ===========================
+   Footer DUNS badge
+   Add to the end of style.css
+   =========================== */
+
+/* Let the brand column stretch to the full height of the footer row,
+   so the DUNS badge can sit at the bottom, level with "Investor". */
+.site-footer .f-brand {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.site-footer .f-duns {
+  margin-top: auto;          /* pushes the badge down to line up with "Investor" */
+  padding-top: 20px;         /* minimum gap below the social icons */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-footer .f-duns-seal {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.site-footer .f-duns-seal img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.site-footer .f-duns-num {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* On mobile the footer columns stack, so drop the bottom alignment
+   and just keep the badge under the social icons. */
+@media (max-width: 768px) {
+  .site-footer .f-duns {
+    margin-top: 0;
+  }
+}

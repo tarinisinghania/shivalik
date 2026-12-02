@@ -83,13 +83,15 @@ Hero
   </video>
   <div class="scrim"></div>
   <div class="hero-content">
-    <div class="dnb-row">
+    <!-- CRISIL rating (replaces the DUNS badge; DUNS moved to footer).
+         Reuses the dnb-row / dnb-seal / dnb-num classes so size and style stay identical. -->
+    <div class="dnb-row crisil-row">
 
-      <a class="dnb-seal" href="https://www.dnb.com" target="_blank" rel="noopener">
-        <img src="dnb-seal.png" alt="Dun &amp; Bradstreet registered">
+      <a class="dnb-seal" href="https://www.crisilratings.com" target="_blank" rel="noopener">
+        <!-- <img src="crisil-logo.png" alt="CRISIL Ratings"> -->
       </a>
 
-      <div class="dnb-num">Duns No. 873696452</div>
+      <div class="dnb-num">CRISIL Rating AB+</div>
 
     </div>
       <h1>Driving Automotive Excellence</h1>
@@ -886,6 +888,14 @@ Footer
           <a href="#" aria-label="Facebook">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.87.25-1.46 1.5-1.46H16.7V3.96A21 21 0 0014.3 3.8c-2.4 0-4.05 1.47-4.05 4.17V10H7.6v3h2.65v8h3.25z"/></svg>
           </a>
+        </div>
+
+        <!-- DUNS badge (moved from hero). Bottom-aligned with "Investor" in the Company column. -->
+        <div class="f-duns">
+          <a class="f-duns-seal" href="https://www.dnb.com" target="_blank" rel="noopener">
+            <img src="dnb-seal.png" alt="Dun &amp; Bradstreet registered">
+          </a>
+          <span class="f-duns-num">Duns No. 873696452</span>
         </div>
       </div>
 
