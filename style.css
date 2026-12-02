@@ -11277,7 +11277,14 @@ section.man-contact {
   transform: none;
   transition: none;
 }
-/* ---------- Home hero: zoom the film so its black bars are cropped off ---------- */
+/* ---------- Home hero: film fills the whole screen ---------- */
+/* The film has dark bars baked in above and below the picture.
+   Making the video 130% as tall as the hero pushes those bars outside it,
+   where they're cut off. */
 .hero video {
-  scale: 1.3;   /* raise to 1.35 if a thin dark strip still shows, lower to 1.25 if it's cropped too tight */
+  top: 50% !important;
+  left: 50% !important;
+  width: 100% !important;
+  height: 130% !important;
+  object-fit: cover !important;
 }
