@@ -1,9 +1,16 @@
 /* ==========================================================
    SEND FORM TO EMAIL (Web3Forms) — used by every form
 ========================================================== */
-const WEB3FORMS_KEY = 'PASTE_YOUR_ACCESS_KEY_HERE';
+const WEB3FORMS_KEY = 'PASTE_YOUR_ACCESS_KEY_HERE';   // key made with info@shivalikengineering.com
 
-async function sendLead(formEl, subject) {
+// Optional: a second key made with careers@shivalikengineering.com so job
+// applications go straight to HR. Leave empty to send them to info@ as well.
+const WEB3FORMS_CAREERS_KEY = '';
+
+// The one brochure file every "Download Brochure" button gives out, on every page.
+const BROCHURE_FILE = 'downloads/Shivalik_Brochure.pdf';
+
+async function sendLead(formEl, subject, key = WEB3FORMS_KEY) {
   const data = new FormData(formEl);
 
   // the forms' own "subject" dropdown would clash with the email subject
@@ -16,7 +23,7 @@ async function sendLead(formEl, subject) {
     if (value instanceof File) data.delete(key);
   }
 
-  data.set('access_key', WEB3FORMS_KEY);
+  data.set('access_key', key);
   data.set('subject', subject);
   data.set('from_name', 'Shivalik Website');
 
@@ -909,83 +916,25 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches){
 }
 
 /* ==========================================================
-   CAREERS PAGE — CV upload + form handling
+   CAREERS PAGE — application form
+   CVs are emailed by the applicant to careers@ (the free Web3Forms
+   plan can't carry attachments), so the form sends details only.
 ========================================================== */
 
 (() => {
     const form   = document.getElementById("careersForm");
     if (!form) return;
 
-    const fileInput = document.getElementById("cr-cv");
-    const dropZone  = document.getElementById("crUploadLabel");
-    const uploadTxt = document.getElementById("crUploadText");
-    const status    = document.getElementById("crStatus");
+    const status = document.getElementById("crStatus");
 
-    const MAX_BYTES = 5 * 1024 * 1024;               // 5 MB
-    const ALLOWED = [".pdf", ".doc", ".docx"];
-
-    /* ---- reflect the chosen file in the drop zone ---- */
-    const showFile = (file) => {
-        if (!file) return;
-
-        const ext = "." + file.name.split(".").pop().toLowerCase();
-        if (!ALLOWED.includes(ext)){
-            status.textContent = "Please upload a PDF, DOC or DOCX file.";
-            status.classList.add("error");
-            fileInput.value = "";
-            return;
-        }
-        if (file.size > MAX_BYTES){
-            status.textContent = "That file is over 5 MB. Please upload a smaller version.";
-            status.classList.add("error");
-            fileInput.value = "";
-            return;
-        }
-
-        status.textContent = "";
-        status.classList.remove("error");
-        dropZone.classList.add("has-file");
-        const kb = (file.size / 1024).toFixed(0);
-        uploadTxt.innerHTML =
-            `<strong>${file.name}</strong><br><small>${kb} KB — click to replace</small>`;
-    };
-
-    fileInput.addEventListener("change", () => showFile(fileInput.files[0]));
-
-    /* ---- drag & drop ---- */
-    ["dragenter", "dragover"].forEach(ev =>
-        dropZone.addEventListener(ev, e => {
-            e.preventDefault();
-            dropZone.classList.add("dragover");
-        })
-    );
-    ["dragleave", "drop"].forEach(ev =>
-        dropZone.addEventListener(ev, e => {
-            e.preventDefault();
-            dropZone.classList.remove("dragover");
-        })
-    );
-    dropZone.addEventListener("drop", e => {
-        const file = e.dataTransfer.files[0];
-        if (file){
-            fileInput.files = e.dataTransfer.files;   // assign to the input
-            showFile(file);
-        }
-    });
-
-    /* ---- submit ---- */
     form.addEventListener("submit", async e => {
         e.preventDefault();
+        e.stopImmediatePropagation();   // stops any second handler (e.g. in careers.js) sending it again
 
         if (!form.checkValidity()){
-            status.textContent = "Please complete the required fields and attach your CV.";
+            status.textContent = "Please complete the required fields.";
             status.classList.add("error");
             form.reportValidity();
-            return;
-        }
-        if (!fileInput.files.length){
-            status.textContent = "Please attach your CV before submitting.";
-            status.classList.add("error");
             return;
         }
 
@@ -995,12 +944,11 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches){
         status.textContent = "Submitting…";
 
         try {
-            await sendLead(form, "New job application");
-            status.textContent = "Thank you — your application has been received. Our HR team will be in touch.";
+            await sendLead(form, "New job application", WEB3FORMS_CAREERS_KEY || WEB3FORMS_KEY);
+            status.textContent =
+                "Thank you — we've received your details. Please email your CV to " +
+                "careers@shivalikengineering.com with your name in the subject line.";
             form.reset();
-            dropZone.classList.remove("has-file");
-            uploadTxt.innerHTML =
-                `<strong>Click to upload</strong> or drag &amp; drop<br><small>PDF, DOC or DOCX — max 5&nbsp;MB</small>`;
         } catch (err) {
             status.textContent = "Something went wrong. Please try again.";
             status.classList.add("error");
@@ -1223,7 +1171,7 @@ function openDetail(card, open){
                 console.error("Lead email failed:", err);   // still download
             }
 
-            const filename = form.dataset.file;
+            const filename = BROCHURE_FILE;
             const a = document.createElement("a");
             a.href = filename;
             a.download = filename.split("/").pop();   // saves as Shivalik_Brochure.pdf
@@ -1300,7 +1248,7 @@ function openDetail(card, open){
                 console.error("Lead email failed:", err);   // still download
             }
 
-            const filename = form.dataset.file;
+            const filename = BROCHURE_FILE;
             const a = document.createElement("a");
             a.href = filename;
             a.download = filename.split("/").pop();
@@ -1869,9 +1817,6 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches){
   const modal = document.getElementById('dlModal');
   if (!modal) return;
 
-  // Same endpoint your Contact page form sends to (Formspree, PHP mail script, etc.)
-  // Leave empty to skip sending while testing.
-  const FORM_ENDPOINT = '';
   const STORAGE_KEY = 'shivalik_dl_lead';
 
   const form    = document.getElementById('dlForm');
