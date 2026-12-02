@@ -11220,3 +11220,60 @@ section.man-contact {
     margin-top: 0;
   }
 }
+/* ---------- Industries Served: every card the same height ---------- */
+/* The grid already stretches each column to the tallest one in the row;
+   the card itself now fills that column, and the product list grows so
+   the arrow button sits on the same line at the bottom of every card. */
+.product-grid > .sector-col {
+  display: flex;
+  flex-direction: column;
+  height: auto;          /* let the grid's stretch set the height */
+  align-self: stretch;
+}
+
+.product-grid .sector-card {
+  flex: 1 1 auto;        /* fill the full column height */
+  height: auto;
+}
+
+/* ---------- Industries Served: 4 cards (Waterworks removed) ---------- */
+.products .product-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* iPad landscape rule above forced 5 columns with !important */
+@media (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) {
+  .products .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+/* tablets: 2 × 2 instead of 3 + 1 */
+@media (max-width: 1023px) {
+  .products .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* phones: one per row */
+@media (max-width: 560px) {
+  .products .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Careers › Welfare photo: centre the group of people ---------- */
+/* The group sits right of centre in this photo. A slight zoom anchored to
+   the right edge slides it left so the group lands in the middle of the
+   frame. Uses `scale` (not `transform`) so the hover zoom still works. */
+.cr-prog-visual img[src="contactcover.jpg"] {
+  scale: 1.1;
+  transform-origin: 100% 85%;   /* right edge, near the people's height */
+}
+
+/* ---------- Careers › Trainee & Welfare photos: no hover zoom ---------- */
+.cr-prog-row:hover .cr-prog-visual img,
+.cr-prog-visual img {
+  transform: none;
+  transition: none;
+}
