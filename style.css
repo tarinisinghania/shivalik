@@ -11288,3 +11288,7 @@ section.man-contact {
   height: 130% !important;
   object-fit: cover !important;
 }
+/* Operations: start the General Managers on a new row on desktop only */
+@media (min-width: 1281px) {
+  .team-card--row-start { grid-column-start: 1; }
+}
