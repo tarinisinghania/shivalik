@@ -82,6 +82,7 @@ Hero
     src="Shivalik_commercial_film.mp4">
   </video>
   <div class="scrim"></div>
+
   <div class="hero-content">
     <!-- CRISIL rating (replaces the DUNS badge; DUNS moved to footer).
          Reuses the dnb-row / dnb-seal / dnb-num classes so size and style stay identical. -->
@@ -97,10 +98,23 @@ Hero
       <h1>Driving Automotive Excellence</h1>
 
       <div class="hero-lower">
+          <div class="hero-copy">
           <p>
               We are proud to partner with the nation's growth, delivering
               consistent quality, precision and timely solutions to our customers.
           </p>
+
+          <!-- sound toggle: the film autoplays muted (browser rule); this lets visitors turn sound on -->
+          <button class="hero-sound" id="heroSound" type="button" aria-pressed="false" aria-label="Turn sound on">
+            <svg class="hs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>
+            </svg>
+            <svg class="hs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+            </svg>
+            <span class="hs-label">Sound on</span>
+          </button>
+          </div>
 
       <div class="hero-buttons">
         
@@ -1042,4 +1056,5 @@ Footer
   </div>
 </div>
 <script src="script.js"></script>
+<script src="hero-sound.js"></script>
 </body>

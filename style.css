@@ -11292,3 +11292,41 @@ section.man-contact {
 @media (min-width: 1281px) {
   .team-card--row-start { grid-column-start: 1; }
 }
+/* ---------- Home hero: sound toggle (add to the end of style.css) ---------- */
+/* Small outlined pill under the hero paragraph: clearly a button, but quieter than Contact / Brochure. */
+.hero-copy{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+    flex:0 0 auto;
+}
+
+.hero-sound{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border-radius:60px;
+    border:1px solid rgba(255,255,255,.22);   /* thin outline: reads as a button, stays quiet */
+    background:rgba(255,255,255,.04);
+    color:rgba(255,255,255,.7);
+    font-family:"balto", sans-serif;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:color .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+.hero-sound svg{ width:15px; height:15px; flex:0 0 auto; }
+.hero-sound .hs-on{ display:none; }
+.hero-sound.is-on .hs-on{ display:block; }
+.hero-sound.is-on .hs-off{ display:none; }
+
+.hero-sound:hover,
+.hero-sound.is-on{
+    color:#fff;
+    border-color:rgba(255,255,255,.45);
+    background:rgba(255,255,255,.08);
+}
+.hero-sound:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
