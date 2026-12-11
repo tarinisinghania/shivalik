@@ -107,15 +107,24 @@ Intro
 
     <div class="intro-video">
 
-      <video class="intro-video-el"
-            poster="video-cover.jpg"
-            controls
-            preload="none"
-            playsinline>
-        <source src="Shivalik_Corporate_Film.mp4" type="video/mp4">
-      </video>
+      <!-- Corporate Film: YouTube player embedded directly (shows YouTube's own cover frame, plays in place) -->
+      <div class="intro-video-el yt-film">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/ho-_esNC-yg?rel=0&modestbranding=1&playsinline=1"
+          title="Shivalik Corporate Film"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
 
-      <span class="intro-video-cap">Corporate Film</span>
+      <div class="yt-cap-row">
+        <span class="intro-video-cap">Corporate Film</span>
+        <a class="yt-link" href="https://youtu.be/ho-_esNC-yg" target="_blank" rel="noopener">
+          Watch on YouTube
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
 
       <div class="intro-downloads">
         <span class="intro-video-cap intro-downloads-label">Downloads</span>
